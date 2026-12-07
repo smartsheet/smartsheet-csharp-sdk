@@ -78,7 +78,7 @@ namespace Smartsheet.Api.Internal
         /// <exception cref="ResourceNotFoundException"> if the resource cannot be found </exception>
         /// <exception cref="ServiceUnavailableException"> if the REST API service is not available (possibly due to rate limiting) </exception>
         /// <exception cref="SmartsheetException"> if there is any other error during the operation </exception>
-        public virtual async Task<Folder> UpdateFolder(Folder folder, CancellationToken cancellationToken = default)
+        public virtual async Task<Folder> UpdateFolderAsync(Folder folder, CancellationToken cancellationToken = default)
         {
             return await this.UpdateResourceAsync<Folder>("folders/" + folder.Id, typeof(Folder), folder, cancellationToken).ConfigureAwait(false);
         }
@@ -113,7 +113,7 @@ namespace Smartsheet.Api.Internal
         /// <exception cref="ResourceNotFoundException"> if the resource cannot be found </exception>
         /// <exception cref="ServiceUnavailableException"> if the REST API service is not available (possibly due to rate limiting) </exception>
         /// <exception cref="SmartsheetException"> if there is any other error during the operation </exception>
-        public virtual async Task DeleteFolder(long folderId, CancellationToken cancellationToken = default)
+        public virtual async Task DeleteFolderAsync(long folderId, CancellationToken cancellationToken = default)
         {
             await this.DeleteResourceAsync<Folder>("folders/" + folderId, typeof(Folder), cancellationToken).ConfigureAwait(false);
         }
@@ -216,7 +216,9 @@ namespace Smartsheet.Api.Internal
             {
                 parameters.Add("skipRemap", QueryUtil.GenerateCommaSeparatedList(skipRemap));
             }
-            return await this.CreateResourceAsync<RequestResult<Folder>, ContainerDestination>(QueryUtil.GenerateUrl("folders/" + folderId + "/copy", parameters), destination, cancellationToken).ConfigureAwait(false);
+
+            RequestResult<Folder> copiedFolderResult = await this.CreateResourceAsync<RequestResult<Folder>, ContainerDestination>(QueryUtil.GenerateUrl("folders/" + folderId + "/copy", parameters), destination, cancellationToken).ConfigureAwait(false);
+            return copiedFolderResult.Result;
         }
 
         /// <summary>
@@ -255,7 +257,8 @@ namespace Smartsheet.Api.Internal
         /// <exception cref="SmartsheetException"> if there is any other error during the operation </exception>
         public virtual async Task<Folder> MoveFolderAsync(long folderId, ContainerDestination destination, CancellationToken cancellationToken = default)
         {
-            return await this.CreateResourceAsync<RequestResult<Folder>, ContainerDestination>("folders/" + folderId + "/move", destination, cancellationToken).ConfigureAwait(false);
+            RequestResult<Folder> movedFolderResult = await this.CreateResourceAsync<RequestResult<Folder>, ContainerDestination>("folders/" + folderId + "/move", destination, cancellationToken).ConfigureAwait(false);
+            return movedFolderResult.Result;
         }
 
         /// <summary>
@@ -374,7 +377,7 @@ namespace Smartsheet.Api.Internal
         /// <exception cref="SmartsheetException"> if there is any other error during the operation </exception>
         public virtual Folder GetFolderMetadata(long folderId, IEnumerable<FolderInclusion>? include, bool? numericDates)
         {
-            return this.GetFolderMetadataAsync(foldierId, include, numericDates).GetAwaiter().GetResult();
+            return this.GetFolderMetadataAsync(folderId, include, numericDates).GetAwaiter().GetResult();
         }
 
         /// <summary>
@@ -405,7 +408,7 @@ namespace Smartsheet.Api.Internal
                 parameters.Add("numericDates", numericDates.ToString());
             }
 
-            return this.GetResourceAsync<Folder>(QueryUtil.GenerateUrl("folders/" + folderId + "/metadata", parameters), typeof(Folder), cancellationToken).ConfigureAwait(false);
+            return await this.GetResourceAsync<Folder>(QueryUtil.GenerateUrl("folders/" + folderId + "/metadata", parameters), typeof(Folder), cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>

@@ -20,6 +20,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Threading;
+using System.Threading.Tasks;
 
 namespace Smartsheet.Api.Internal
 {
@@ -193,7 +195,7 @@ namespace Smartsheet.Api.Internal
         /// <exception cref="ResourceNotFoundException"> if the resource cannot be found </exception>
         /// <exception cref="ServiceUnavailableException"> if the REST API service is not available (possibly due to rate limiting) </exception>
         /// <exception cref="SmartsheetException"> if there is any other error during the operation </exception>
-        public virtual async Task DeleteAutomationRule(long sheetId, long automationRuleId, CancellationToken cancellationToken = default)
+        public virtual async Task DeleteAutomationRuleAsync(long sheetId, long automationRuleId, CancellationToken cancellationToken = default)
         {
             await this.DeleteResourceAsync<AutomationRule>("sheets/" + sheetId + "/automationrules/" + automationRuleId, typeof(AutomationRule), cancellationToken).ConfigureAwait(false);
         }
