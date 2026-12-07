@@ -47,6 +47,22 @@ namespace Smartsheet.Api
         PaginatedResult<AutomationRule> ListAutomationRules(long sheetId, PaginationParameters? paging = null);
 
         /// <summary>
+        /// <para>Asynchronously gets all automation rules for this sheet.</para>
+        /// <para>Mirrors to the following Smartsheet REST API method: POST /sheets/{sheetId}/automationrules</para>
+        /// </summary>
+        /// <param name="sheetId"> the Id of the sheet </param>
+        /// <param name="paging"> the pagination parameters </param>
+        /// <param name="cancellationToken"> the cancellation token </param>
+        /// <returns> a list of automation rules </returns>
+        /// <exception cref="System.InvalidOperationException"> if any argument is null or an empty string </exception>
+        /// <exception cref="InvalidRequestException"> if there is any problem with the REST API request </exception>
+        /// <exception cref="AuthorizationException"> if there is any problem with the REST API authorization (access token) </exception>
+        /// <exception cref="ResourceNotFoundException"> if the resource cannot be found </exception>
+        /// <exception cref="ServiceUnavailableException"> if the REST API service is not available (possibly due to rate limiting) </exception>
+        /// <exception cref="SmartsheetException"> if there is any other error during the operation </exception>
+        Task<PaginatedResult<AutomationRule>> ListAutomationRulesAsync(long sheetId, PaginationParameters? paging = null, CancellationToken cancellationToken = default);
+
+        /// <summary>
         /// <para>Gets an automation rule for this sheet.</para>
         /// <para>Mirrors to the following Smartsheet REST API method: GET /sheets/{sheetId}/automationrules/{automationRuleId}</para>
         /// </summary>
@@ -60,6 +76,22 @@ namespace Smartsheet.Api
         /// <exception cref="ServiceUnavailableException"> if the REST API service is not available (possibly due to rate limiting) </exception>
         /// <exception cref="SmartsheetException"> if there is any other error during the operation </exception>
         AutomationRule GetAutomationRule(long sheetId, long automationRuleId);
+
+        /// <summary>
+        /// <para>Asynchronously gets an automation rule for this sheet.</para>
+        /// <para>Mirrors to the following Smartsheet REST API method: GET /sheets/{sheetId}/automationrules/{automationRuleId}</para>
+        /// </summary>
+        /// <param name="sheetId"> the Id of the sheet </param>
+        /// <param name="automationRuleId"> the automation rule Id </param>
+        /// <param name="cancellationToken"> the cancellation token </param>
+        /// <returns> the automation rule </returns>
+        /// <exception cref="System.InvalidOperationException"> if any argument is null or an empty string </exception>
+        /// <exception cref="InvalidRequestException"> if there is any problem with the REST API request </exception>
+        /// <exception cref="AuthorizationException"> if there is any problem with the REST API authorization (access token) </exception>
+        /// <exception cref="ResourceNotFoundException"> if the resource cannot be found </exception>
+        /// <exception cref="ServiceUnavailableException"> if the REST API service is not available (possibly due to rate limiting) </exception>
+        /// <exception cref="SmartsheetException"> if there is any other error during the operation </exception>
+        Task<AutomationRule> GetAutomationRuleAsync(long sheetId, long automationRuleId, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// <para>Updates an automation rule for this sheet.</para>
@@ -77,6 +109,22 @@ namespace Smartsheet.Api
         AutomationRule UpdateAutomationRule(long sheetId, AutomationRule automationRule);
 
         /// <summary>
+        /// <para>Asynchronously updates an automation rule for this sheet.</para>
+        /// <para>Mirrors to the following Smartsheet REST API method: PUT /sheets/{sheetId}/automationrules/{automationRuleId}</para>
+        /// </summary>
+        /// <param name="sheetId"> the Id of the sheet </param>
+        /// <param name="automationRule"> the automation rule </param>
+        /// <param name="cancellationToken"> the cancellation token </param>
+        /// <returns> the automation rule </returns>
+        /// <exception cref="System.InvalidOperationException"> if any argument is null or empty string </exception>
+        /// <exception cref="InvalidRequestException"> if there is any problem with the REST API request </exception>
+        /// <exception cref="AuthorizationException"> if there is any problem with the REST API authorization (access token) </exception>
+        /// <exception cref="ResourceNotFoundException"> if the resource cannot be found </exception>
+        /// <exception cref="ServiceUnavailableException"> if the REST API service is not available (possibly due to rate limiting) </exception>
+        /// <exception cref="SmartsheetException"> if there is any other error during the operation </exception>
+        Task<AutomationRule> UpdateAutomationRuleAsync(long sheetId, AutomationRule automationRule, CancellationToken cancellationToken = default);
+
+        /// <summary>
         /// <para>Deletes an automation rule for this sheet.</para>
         /// <para>Mirrors to the following Smartsheet REST API method: DELETE /sheets/{sheetId}/automationrules/{automationRuleId}</para>
         /// </summary>
@@ -89,5 +137,20 @@ namespace Smartsheet.Api
         /// <exception cref="ServiceUnavailableException"> if the REST API service is not available (possibly due to rate limiting) </exception>
         /// <exception cref="SmartsheetException"> if there is any other error during the operation </exception>
         void DeleteAutomationRule(long sheetId, long automationRuleId);
+
+        /// <summary>
+        /// <para>Asynchronously deletes an automation rule for this sheet.</para>
+        /// <para>Mirrors to the following Smartsheet REST API method: DELETE /sheets/{sheetId}/automationrules/{automationRuleId}</para>
+        /// </summary>
+        /// <param name="sheetId"> the Id of the sheet </param>
+        /// <param name="automationRuleId"> the automation rule Id </param>
+        /// <param name="cancellationToken"> the cancellation token </param>
+        /// <exception cref="System.InvalidOperationException"> if any argument is null or an empty string </exception>
+        /// <exception cref="InvalidRequestException"> if there is any problem with the REST API request </exception>
+        /// <exception cref="AuthorizationException"> if there is any problem with the REST API authorization (access token) </exception>
+        /// <exception cref="ResourceNotFoundException"> if the resource cannot be found </exception>
+        /// <exception cref="ServiceUnavailableException"> if the REST API service is not available (possibly due to rate limiting) </exception>
+        /// <exception cref="SmartsheetException"> if there is any other error during the operation </exception>
+        Task DeleteAutomationRuleAsync(long sheetId, long automationRuleId, CancellationToken cancellationToken = default);
     }
 }
