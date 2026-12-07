@@ -90,7 +90,7 @@ namespace Smartsheet.Api
         /// <exception cref="ResourceNotFoundException"> if the resource cannot be found </exception>
         /// <exception cref="ServiceUnavailableException"> if the REST API service is not available (possibly due to rate limiting) </exception>
         /// <exception cref="SmartsheetException"> if there is any other error during the operation </exception>
-        Task DeleteFolderAsync(long folderId);
+        Task DeleteFolderAsync(long folderId, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// <para>Creates a Folder in the specified Folder.</para>
