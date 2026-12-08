@@ -50,7 +50,7 @@ namespace Smartsheet.Api
 
         /// <summary>
         /// <para>Asynchronously gets all automation rules for this sheet.</para>
-        /// <para>Mirrors to the following Smartsheet REST API method: POST /sheets/{sheetId}/automationrules</para>
+        /// <para>Mirrors to the following Smartsheet REST API method: GET /sheets/{sheetId}/automationrules</para>
         /// </summary>
         /// <param name="sheetId"> the Id of the sheet </param>
         /// <param name="paging"> the pagination parameters </param>
