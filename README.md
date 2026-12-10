@@ -4,7 +4,7 @@ C# SDK to simplify connecting to the [Smartsheet API](https://developers.smartsh
    
 ## System Requirements
 
-The SDK supports C# version 4.0 or later and targets .NET 8.0.
+The SDK targets .NET Standard 2.0 and .NET 8.0.
 
 ## Installation
 
