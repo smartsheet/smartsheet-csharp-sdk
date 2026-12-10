@@ -24,7 +24,8 @@ jobs:
       with:
         dotnet-version: 8.x
 
-    - run: dotnet tool update -g docfx
+    # shortcut: docfx 2.82.0 dropped net8.0, upgrade together with dotnet-version above.
+    - run: dotnet tool update -g docfx --version 2.81.0
     - run: docfx ./smartsheet-csharp-sdk-docs/docfx.json
 
     - name: Upload artifact
