@@ -6,7 +6,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ## [X.X.X] - Unreleased
 
 ### Fixed
-- Uploading a file by path now URL-encodes the file name in the `Content-Disposition` header, as the `Stream` overloads already do. File names with non-ASCII characters failed with a `NullReferenceException`.
+- File uploads by path now URL-encode the file name in `Content-Disposition`; non-ASCII names previously threw `NullReferenceException`.
 
 ## [8.1.0] - 2026-12-09
 

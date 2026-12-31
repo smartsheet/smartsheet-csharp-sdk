@@ -1267,6 +1267,17 @@ namespace Smartsheet.Api.Internal
         }
 
         /// <summary>
+        /// Create the Content-Disposition header value for a file upload.
+        /// The file name is URL-encoded, which also prevents header injection.
+        /// </summary>
+        /// <param name="fileName"> the file name </param>
+        /// <returns> the header value </returns>
+        internal static string CreateContentDispositionHeader(string fileName)
+        {
+            return "attachment; filename=\"" + Uri.EscapeDataString(fileName) + "\"";
+        }
+
+        /// <summary>
         /// Handles an error HttpResponse (non-200) returned by SmartsheetClient REST API.
         /// 
         /// Exceptions: 
@@ -1426,8 +1437,7 @@ namespace Smartsheet.Api.Internal
 
             HttpRequest request = CreateHttpRequest(new Uri(this.smartsheet.BaseURI, path), HttpMethod.POST);
 
-            // Escape filename to prevent header injection
-            request.Headers["Content-Disposition"] = "attachment; filename=\"" + Uri.EscapeDataString(fileName) + "\"";
+            request.Headers["Content-Disposition"] = CreateContentDispositionHeader(fileName);
 
             HttpEntity entity = new HttpEntity();
             entity.ContentType = contentType;
