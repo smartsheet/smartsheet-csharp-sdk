@@ -185,6 +185,32 @@ namespace mock_api_test_sdk_net80
             );
         }
 
+        [DataTestMethod]
+        [DataRow(DateTimeKind.Local)]
+        [DataRow(DateTimeKind.Unspecified)]
+        public async Task TestListEventsLocalSinceIsSentInUtc(DateTimeKind kind)
+        {
+            Guid requestId = Guid.NewGuid();
+            SmartsheetClient smartsheet = HelperFunctions.SetupClient("/events/list-events/all-response-body-properties", requestId.ToString());
+
+            smartsheet.EventResources.ListEvents(DateTime.SpecifyKind(SINCE.ToLocalTime(), kind), null, 100, false);
+
+            WiremockHelper wiremockHelper = new WiremockHelper();
+            LogModel foundRequest = await wiremockHelper.FindWiremockRequestAsync(requestId.ToString());
+
+            Assert.IsNotNull(foundRequest.AbsoluteUrl);
+            var queryParams = HttpUtility.ParseQueryString(new Uri(foundRequest.AbsoluteUrl).Query);
+            CollectionAssert.AreEquivalent(
+                new Dictionary<string, string>
+                {
+                    { "since", SINCE_STRING },
+                    { "maxCount", "100" },
+                    { "numericDates", "False" }
+                },
+                queryParams.AllKeys.ToDictionary(k => k, k => queryParams[k])
+            );
+        }
+
         [TestMethod]
         public async Task TestListEventsAllResponseBodyProperties()
         {

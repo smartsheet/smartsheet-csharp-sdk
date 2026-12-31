@@ -5,6 +5,9 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 ## [X.X.X] - Unreleased
 
+### Fixed
+- `EventResources.ListEvents` sent a local `since` `DateTime` (for example `DateTime.Today.AddDays(-7)`) without converting it to UTC, so events could be skipped east of UTC. A `since` with `DateTimeKind.Unspecified` is now treated as local time and converted too, as the `modifiedSince` parameters already do.
+
 ## [8.1.0] - 2026-12-09
 
 ### Added
