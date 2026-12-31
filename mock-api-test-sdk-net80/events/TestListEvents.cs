@@ -186,6 +186,30 @@ namespace mock_api_test_sdk_net80
         }
 
         [TestMethod]
+        public async Task TestListEventsLocalSinceIsSentInUtc()
+        {
+            Guid requestId = Guid.NewGuid();
+            SmartsheetClient smartsheet = HelperFunctions.SetupClient("/events/list-events/all-response-body-properties", requestId.ToString());
+
+            smartsheet.EventResources.ListEvents(SINCE.ToLocalTime(), null, 100, false);
+
+            WiremockHelper wiremockHelper = new WiremockHelper();
+            LogModel foundRequest = await wiremockHelper.FindWiremockRequestAsync(requestId.ToString());
+
+            Assert.IsNotNull(foundRequest.AbsoluteUrl);
+            var queryParams = HttpUtility.ParseQueryString(new Uri(foundRequest.AbsoluteUrl).Query);
+            CollectionAssert.AreEquivalent(
+                new Dictionary<string, string>
+                {
+                    { "since", SINCE_STRING },
+                    { "maxCount", "100" },
+                    { "numericDates", "False" }
+                },
+                queryParams.AllKeys.ToDictionary(k => k, k => queryParams[k])
+            );
+        }
+
+        [TestMethod]
         public async Task TestListEventsAllResponseBodyProperties()
         {
             Guid requestId = Guid.NewGuid();

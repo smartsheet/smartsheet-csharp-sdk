@@ -17,6 +17,7 @@
 //    %[license]
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Text;
 using Smartsheet.Api.Internal.Utility;
 using Smartsheet.Api.Models;
@@ -71,7 +72,11 @@ namespace Smartsheet.Api.Internal
                 if(since.GetType().IsAssignableFrom(typeof(DateTime)))
                 {
                     DateTime t = (DateTime)since;
-                    parameters.Add("since", t.ToString("yyyy-MM-dd'T'HH:mm:ssZ"));
+                    if (t.Kind == DateTimeKind.Local)
+                    {
+                        t = t.ToUniversalTime();
+                    }
+                    parameters.Add("since", t.ToString("yyyy-MM-dd'T'HH':'mm':'ss'Z'", CultureInfo.InvariantCulture));
                 }
                 else
                 {
