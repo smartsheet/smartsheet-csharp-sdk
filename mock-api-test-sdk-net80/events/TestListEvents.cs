@@ -185,13 +185,15 @@ namespace mock_api_test_sdk_net80
             );
         }
 
-        [TestMethod]
-        public async Task TestListEventsLocalSinceIsSentInUtc()
+        [DataTestMethod]
+        [DataRow(DateTimeKind.Local)]
+        [DataRow(DateTimeKind.Unspecified)]
+        public async Task TestListEventsLocalSinceIsSentInUtc(DateTimeKind kind)
         {
             Guid requestId = Guid.NewGuid();
             SmartsheetClient smartsheet = HelperFunctions.SetupClient("/events/list-events/all-response-body-properties", requestId.ToString());
 
-            smartsheet.EventResources.ListEvents(SINCE.ToLocalTime(), null, 100, false);
+            smartsheet.EventResources.ListEvents(DateTime.SpecifyKind(SINCE.ToLocalTime(), kind), null, 100, false);
 
             WiremockHelper wiremockHelper = new WiremockHelper();
             LogModel foundRequest = await wiremockHelper.FindWiremockRequestAsync(requestId.ToString());

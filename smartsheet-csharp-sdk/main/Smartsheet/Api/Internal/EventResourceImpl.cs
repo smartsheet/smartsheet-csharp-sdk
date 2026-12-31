@@ -71,11 +71,7 @@ namespace Smartsheet.Api.Internal
             {
                 if(since.GetType().IsAssignableFrom(typeof(DateTime)))
                 {
-                    DateTime t = (DateTime)since;
-                    if (t.Kind == DateTimeKind.Local)
-                    {
-                        t = t.ToUniversalTime();
-                    }
+                    DateTime t = ((DateTime)since).ToUniversalTime();
                     parameters.Add("since", t.ToString("yyyy-MM-dd'T'HH':'mm':'ss'Z'", CultureInfo.InvariantCulture));
                 }
                 else
