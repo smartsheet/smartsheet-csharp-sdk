@@ -5,6 +5,9 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 ## [X.X.X] - Unreleased
 
+### Fixed
+- Uploading a file by path now URL-encodes the file name in the `Content-Disposition` header, as the `Stream` overloads already do. File names with non-ASCII characters failed with a `NullReferenceException`.
+
 ## [8.1.0] - 2026-12-09
 
 ### Added
